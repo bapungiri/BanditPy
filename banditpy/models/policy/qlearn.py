@@ -135,6 +135,19 @@ class Qlearn(BasePolicy):
         self.last_choice = choice
 
 
+class QlearnH0(Qlearn):
+    """
+    'Qlearn' with the choice trace reset to h = 0 (instead of 0.5) at each
+    reset; everything else is unchanged. The stickiness term
+    sticky * (h - 0.5) is then -0.5 * sticky at the window start, a pull
+    toward port 0 that fades as h follows the choices.
+    """
+
+    def reset(self):
+        super().reset()
+        self.h = 0.0
+
+
 class QlearnCost(BasePolicy):
     """
     Average-reward ('relative value') Q-learning: outcomes are judged against a
