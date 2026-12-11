@@ -197,21 +197,50 @@ class ThompsonSticky(BasePolicy):
     default_beta_schedule = NoBeta
 
     class Params(ParameterGroup):
-        alpha0 = ParameterSpec("alpha0", (0.5, 100.0), default=1.0, description="Prior alpha (pseudo-rewards)")
-        beta0 = ParameterSpec("beta0", (0.5, 100.0), default=1.0, description="Prior beta (pseudo-misses)")
-        tau = ParameterSpec("tau", (0.0, 0.999), default=0.9, description="Retention of evidence per trial")
-        lr_chosen = ParameterSpec("lr_chosen", (0.0, 10.0), default=1.0, description="Evidence added to the chosen port")
+        alpha0 = ParameterSpec(
+            "alpha0",
+            (0.5, 100.0),
+            default=1.0,
+            description="Prior alpha (pseudo-rewards)",
+        )
+        beta0 = ParameterSpec(
+            "beta0", (0.5, 100.0), default=1.0, description="Prior beta (pseudo-misses)"
+        )
+        tau = ParameterSpec(
+            "tau",
+            (0.0, 0.999),
+            default=0.9,
+            description="Retention of evidence per trial",
+        )
+        lr_chosen = ParameterSpec(
+            "lr_chosen",
+            (0.0, 10.0),
+            default=1.0,
+            description="Evidence added to the chosen port",
+        )
         lr_unchosen = ParameterSpec(
-            "lr_unchosen", (0.0, 10.0), default=0.0, description="Counterfactual evidence added to the unchosen port"
+            "lr_unchosen",
+            (0.0, 10.0),
+            default=0.0,
+            description="Counterfactual evidence added to the unchosen port",
         )
         bias = ParameterSpec(
-            "bias", (-3.0, 3.0), default=0.0, description="Bias toward port 0 vs port 1 (half-logit)"
+            "bias",
+            (-3.0, 3.0),
+            default=0.0,
+            description="Bias toward port 0 vs port 1 (half-logit)",
         )
         alpha_h = ParameterSpec(
-            "alpha_h", (0.0, 1.0), default=0.0, description="Learning rate of the choice (perseverance) trace"
+            "alpha_h",
+            (0.0, 1.0),
+            default=0.0,
+            description="Learning rate of the choice (perseverance) trace",
         )
         sticky = ParameterSpec(
-            "sticky", (0.0, 20.0), default=0.0, description="Perseverance weight (repeat recent choices)"
+            "sticky",
+            (0.0, 20.0),
+            default=0.0,
+            description="Perseverance weight (repeat recent choices)",
         )
 
     params: Params
