@@ -246,6 +246,11 @@ def _nll_core(
     policy.reset()
     beta_schedule.reset()
 
+    # Policies whose state doesn't depend on their own choice probabilities can
+    # compute every trial's log-probability at once (e.g. RaceLBA)
+    if hasattr(policy, "batch_logp"):
+        return -float(np.sum(policy.batch_logp(choices, rewards, resets)))
+
     nll = 0.0
 
     do_early_stop = (
@@ -518,6 +523,9 @@ class DecisionModel:
         self.policy.set_params(self.params)
         self.policy.reset()
         self.beta_schedule.reset()
+
+        if hasattr(self.policy, "batch_logp"):
+            return -self.policy.batch_logp(self.choices, self.rewards, self.resets)
 
         trial_nlls = np.zeros(len(self.choices))
 

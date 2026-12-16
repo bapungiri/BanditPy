@@ -31,7 +31,7 @@ from .foraging import (
     MVTForagerSatiety,
     MVTForagerThirst,
 )
-from .accumulator import DiffusionSwitch
+from .accumulator import DiffusionSwitch, RaceLBA
 from .thompson import ThompsonShared, ThompsonSplit, ThompsonSticky
 from .state_inference import StateInference
 from .regime import (
