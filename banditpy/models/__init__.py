@@ -6,6 +6,7 @@ if TYPE_CHECKING:
     from .model import DecisionModel
     from .regression_models import Logistic2Arm
     from .rnn.memory_ann import MemoryANNFit2Arm, MemoryANNModel
+    from .rnn.pooled_fit import PooledRNNFit2Arm
     from .rnn.rnn_fit import VanillaRNNFit2Arm, VanillaRNNModel
     from .rnn.rnn_models import BanditTrainer2Arm
 
@@ -15,6 +16,7 @@ __all__ = [
     "Logistic2Arm",
     "MemoryANNFit2Arm",
     "MemoryANNModel",
+    "PooledRNNFit2Arm",
     "VanillaRNNFit2Arm",
     "VanillaRNNModel",
 ]
@@ -49,4 +51,8 @@ def __getattr__(name):
         from .rnn.memory_ann import MemoryANNFit2Arm
 
         return MemoryANNFit2Arm
+    if name == "PooledRNNFit2Arm":
+        from .rnn.pooled_fit import PooledRNNFit2Arm
+
+        return PooledRNNFit2Arm
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
