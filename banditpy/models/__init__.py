@@ -9,6 +9,7 @@ if TYPE_CHECKING:
     from .rnn.pooled_fit import PooledRNNFit2Arm
     from .rnn.rnn_fit import VanillaRNNFit2Arm, VanillaRNNModel
     from .rnn.rnn_models import BanditTrainer2Arm
+    from .rnn.shared_fit import SharedGRUFit2Arm
 
 __all__ = [
     "BanditTrainer2Arm",
@@ -17,6 +18,7 @@ __all__ = [
     "MemoryANNFit2Arm",
     "MemoryANNModel",
     "PooledRNNFit2Arm",
+    "SharedGRUFit2Arm",
     "VanillaRNNFit2Arm",
     "VanillaRNNModel",
 ]
@@ -55,4 +57,8 @@ def __getattr__(name):
         from .rnn.pooled_fit import PooledRNNFit2Arm
 
         return PooledRNNFit2Arm
+    if name == "SharedGRUFit2Arm":
+        from .rnn.shared_fit import SharedGRUFit2Arm
+
+        return SharedGRUFit2Arm
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
