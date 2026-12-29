@@ -107,7 +107,9 @@ class DiffusionSwitch(BasePolicy):
             z = self._z()
             lp_stay = float(log_ndtr(z))  # log P(x < theta)
             lp_switch = float(log_ndtr(-z))  # log P(x >= theta)
-            lp0, lp1 = (lp_stay, lp_switch) if self.current == 0 else (lp_switch, lp_stay)
+            lp0, lp1 = (
+                (lp_stay, lp_switch) if self.current == 0 else (lp_switch, lp_stay)
+            )
             if side:  # side bias on top of the stay/switch rule
                 lo = lp0 - lp1 + side
                 lp0 = -math.log1p(math.exp(-lo)) if lo > -700 else lo
@@ -153,7 +155,9 @@ _GL_N = 48
 _GL_X, _GL_W = np.polynomial.legendre.leggauss(_GL_N)
 _GL_X = 0.5 * (_GL_X + 1.0)
 _GL_W = 0.5 * _GL_W
-_LBA_CHUNK = 16384  # trials per block in the vectorised likelihood (48 nodes -> ~0.8M floats)
+_LBA_CHUNK = (
+    16384  # trials per block in the vectorised likelihood (48 nodes -> ~0.8M floats)
+)
 
 
 def _lba_rate_pdf(x, v, A):
@@ -182,7 +186,9 @@ def _lba_win(v, v_other, A):
     hi = np.maximum(np.maximum(v, v * s) + 7.0 * s, lo + 1e-6)
     width = (hi - lo)[:, None]
     x = lo[:, None] + width * _GL_X[None, :]
-    return (_lba_rate_pdf(x, v[:, None], A) * _lba_rate_cdf(x, v_other[:, None], A) * width) @ _GL_W
+    return (
+        _lba_rate_pdf(x, v[:, None], A) * _lba_rate_cdf(x, v_other[:, None], A) * width
+    ) @ _GL_W
 
 
 def lba_choice_logp(v0, v1, A):
@@ -245,14 +251,39 @@ class RaceLBA(BasePolicy):
     default_beta_schedule = NoBeta
 
     class Params(ParameterGroup):
-        alpha_c = ParameterSpec("alpha_c", (0.0, 0.99), description="Learning rate for chosen option")
-        alpha_u = ParameterSpec("alpha_u", (-0.99, 0.99), description="Learning rate for unchosen option")
-        bias = ParameterSpec("bias", (-1.0, 1.0), default=0.0, description="Bias toward port 0 vs port 1")
-        alpha_h = ParameterSpec("alpha_h", (0.0, 1.0), default=0.0, description="Learning rate of the choice trace")
-        sticky = ParameterSpec("sticky", (0.0, 20.0), default=0.0, description="Perseverance added to the drift")
-        w = ParameterSpec("w", (0.0, 20.0), default=5.0, description="Drift per unit of value")
-        v0 = ParameterSpec("v0", (-5.0, 10.0), default=1.0, description="Drift common to both ports")
-        A = ParameterSpec("A", (0.01, 0.9), default=0.5, description="Start-point range (threshold = 1)")
+        alpha_c = ParameterSpec(
+            "alpha_c", (0.0, 0.99), description="Learning rate for chosen option"
+        )
+        alpha_u = ParameterSpec(
+            "alpha_u", (-0.99, 0.99), description="Learning rate for unchosen option"
+        )
+        bias = ParameterSpec(
+            "bias", (-1.0, 1.0), default=0.0, description="Bias toward port 0 vs port 1"
+        )
+        alpha_h = ParameterSpec(
+            "alpha_h",
+            (0.0, 1.0),
+            default=0.0,
+            description="Learning rate of the choice trace",
+        )
+        sticky = ParameterSpec(
+            "sticky",
+            (0.0, 20.0),
+            default=0.0,
+            description="Perseverance added to the drift",
+        )
+        w = ParameterSpec(
+            "w", (0.0, 20.0), default=5.0, description="Drift per unit of value"
+        )
+        v0 = ParameterSpec(
+            "v0", (-5.0, 10.0), default=1.0, description="Drift common to both ports"
+        )
+        A = ParameterSpec(
+            "A",
+            (0.01, 0.9),
+            default=0.5,
+            description="Start-point range (threshold = 1)",
+        )
 
     params: Params
 
@@ -266,7 +297,10 @@ class RaceLBA(BasePolicy):
     def _drifts(self, q0, q1, h):
         p = self.params
         st = p["sticky"] * (h - 0.5)
-        return (p["v0"] + p["w"] * (q0 + p["bias"]) - st, p["v0"] + p["w"] * (q1 - p["bias"]) + st)
+        return (
+            p["v0"] + p["w"] * (q0 + p["bias"]) - st,
+            p["v0"] + p["w"] * (q1 - p["bias"]) + st,
+        )
 
     def logits(self):
         d0, d1 = self._drifts(self.q[0], self.q[1], self.h)
