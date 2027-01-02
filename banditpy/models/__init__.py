@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .model import DecisionModel
     from .regression_models import Logistic2Arm
+    from .rnn.hybrid_fit import HybridFit2Arm, HybridModel
     from .rnn.memory_ann import MemoryANNFit2Arm, MemoryANNModel
     from .rnn.pooled_fit import PooledRNNFit2Arm
     from .rnn.rnn_fit import VanillaRNNFit2Arm, VanillaRNNModel
@@ -14,6 +15,8 @@ if TYPE_CHECKING:
 __all__ = [
     "BanditTrainer2Arm",
     "DecisionModel",
+    "HybridFit2Arm",
+    "HybridModel",
     "Logistic2Arm",
     "MemoryANNFit2Arm",
     "MemoryANNModel",
@@ -57,6 +60,10 @@ def __getattr__(name):
         from .rnn.pooled_fit import PooledRNNFit2Arm
 
         return PooledRNNFit2Arm
+    if name in ("HybridFit2Arm", "HybridModel"):
+        from .rnn import hybrid_fit
+
+        return getattr(hybrid_fit, name)
     if name == "SharedGRUFit2Arm":
         from .rnn.shared_fit import SharedGRUFit2Arm
 
